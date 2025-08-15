@@ -5,7 +5,7 @@ import { FiBookOpen, FiHeadphones } from 'react-icons/fi';
 const cardGameItems = [
   'Egyptian Raskers',
   'Poker',
-  'Dou dizhu',
+  'Dou Dizhu',
   'Speed',
 ];
 
