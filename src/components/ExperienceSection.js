@@ -24,7 +24,7 @@ const EXPERIENCES = [
     date: "Feb 2022 - Feb 2024",
     suit: "♣",
     rank: "3",
-    description: "Teaching Students HTML, CSS, and JavaScript, and Python"
+    description: "Teaching Students HTML, CSS, JavaScript, and Python"
   },
   {
     role: "Summer Research Intern ",

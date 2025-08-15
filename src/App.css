@@ -333,7 +333,7 @@
 /* Scroll indicator under socials */
 .scroll-indicator {
   position: absolute;
-  top: 180px; /* moved 10px up */
+  top: 160px; /* moved 20px up */
   left: 50%;
   transform: translateX(calc(-50% + 15px));
   display: flex;
@@ -341,7 +341,7 @@
   align-items: center;
   gap: 6px;
   opacity: 0.9;
-  pointer-events: none;
+  pointer-events: auto;
   text-align: center;
 }
 
@@ -352,15 +352,103 @@
   opacity: 0.85;
 }
 
+.scroll-label-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.scroll-label-link:hover {
+  color: var(--gold);
+}
+
 .scroll-arrow {
   font-size: 22px;
   color: var(--offwhite);
   animation: scroll-bounce 1.4s ease-in-out infinite;
 }
 
+.scroll-arrow-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.scroll-arrow-link:hover {
+  transform: translateY(2px);
+}
+
+.scroll-arrow-link:hover .scroll-arrow {
+  color: var(--gold);
+}
+
+/* Connect indicator styling */
+.connect-indicator {
+  position: absolute;
+  top: 40px;
+  left: -50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.9;
+  pointer-events: auto;
+  text-align: center;
+}
+
+.connect-label {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: #ff5c5c;
+  opacity: 0.9;
+}
+
+.connect-label-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.connect-label-link:hover {
+  color: #ff5c5c;
+  opacity: 1;
+}
+
+.connect-arrow {
+  font-size: 22px;
+  color: #ff5c5c;
+  animation: arrow-bounce 1.4s ease-in-out infinite;
+}
+
+.connect-arrow-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.connect-arrow-link:hover {
+  transform: translateX(2px);
+}
+
+.connect-arrow-link:hover .connect-arrow {
+  color: var(--accent-red);
+  opacity: 1;
+}
+
 @keyframes scroll-bounce {
   0%, 100% { transform: translateY(0); opacity: 0.9; }
   50% { transform: translateY(10px); opacity: 0.6; }
+}
+
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateX(0); opacity: 0.9; }
+  50% { transform: translateX(8px); opacity: 0.6; }
 }
 
 @keyframes show-name {

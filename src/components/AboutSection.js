@@ -42,7 +42,7 @@ const AboutSection = () => {
             <div className="about-photo-wrap flex-fill">
               {/* Replace src with your own headshot in /public, e.g. /me.jpg */}
               <img
-                src="/headshot.png"
+                src="/Headshot.PNG"
                 alt="Portrait"
                 className="about-photo img-fluid"
               />
@@ -64,7 +64,7 @@ const AboutSection = () => {
                 Hey, I'm Patrick. I code, I create, and I'm always curious about what's next.
               </h5>
               <p className="about-text">
-                I'm Patrick and I want to build something great. I'm always trying to improve my craft and learn new skills. In my free time I like listening to music, rock climbing, and playing badminton. Also I've been interested in AI-powered tools!
+                I want to build something great. I'm always trying to improve my craft and learn new skills. In my free time I like listening to music, rock climbing, and playing badminton and tennis. Also I've been interested in AI-powered tools!
               </p>
               <Row className="mt-3">
                 <Col sm={12} md={6} className="mb-3">

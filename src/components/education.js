@@ -18,14 +18,6 @@ const EDUCATION = [
     ],
   },
   {
-    school: 'Washtenaw Community College',
-
-    location: 'Ann Arbor, MI',
-    degree: 'Dual Enrollmemt',
-    dates: '2025 – 2028',
-    coursework: ['CPS 272 - Data Structures in C++']
-  },
-  {
     school: 'Northville High School',
     location: 'Northville, MI',
     degree: 'High School Diploma',

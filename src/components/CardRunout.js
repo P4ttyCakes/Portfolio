@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaChevronDown } from 'react-icons/fa6';
+import { FaGithub, FaLinkedin, FaEnvelope, FaChevronDown, FaChevronUp, FaChevronLeft, FaChevronRight, FaArrowRight } from 'react-icons/fa6';
 import Typewriter from './Typewriter';
 import RunoutCard from './RunoutCard';
 
@@ -106,8 +106,20 @@ const CardRunout = () => {
           </div>
         </a>
         <div className="scroll-indicator" aria-hidden="true">
-          <span className="scroll-label">Scroll</span>
-          <FaChevronDown className="scroll-arrow" />
+          <a href="#about" className="scroll-label-link">
+            <span className="scroll-label">Scroll</span>
+          </a>
+          <a href="#about" className="scroll-arrow-link">
+            <FaChevronDown className="scroll-arrow" />
+          </a>
+        </div>
+        <div className="connect-indicator" aria-hidden="true">
+          <a href="#contact" className="connect-label-link">
+            <span className="connect-label">Contact Me!</span>
+          </a>
+          <a href="#contact" className="connect-arrow-link">
+            <FaArrowRight className="connect-arrow" />
+          </a>
         </div>
       </div>
     </div>
