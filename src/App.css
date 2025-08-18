@@ -1286,14 +1286,243 @@
   line-height: 1.2 !important; 
 }
 .album-covers-grid { 
-  gap: 4px !important; 
+  gap: 6px !important; 
+  margin-top: 1rem !important; 
+  flex: 0 0 auto !important; 
 }
 .album-card { 
-  width: 70px !important; 
-  height: 70px !important; 
-  min-width: 70px !important; 
-  max-width: 70px !important; 
-  min-height: 70px !important; 
-  max-height: 70px !important; 
+  width: 90px !important; 
+  height: 90px !important; 
+  min-width: 90px !important; 
+  max-width: 90px !important; 
+  min-height: 90px !important; 
+  max-height: 90px !important; 
   aspect-ratio: unset !important; 
+  flex: 0 0 auto !important; 
+}
+
+/* Big locked container for About section - components never change size */
+#about.section-dark { 
+  width: 100% !important; 
+  min-width: 100% !important; 
+  max-width: 100% !important; 
+  padding: 4rem 0 !important; 
+  min-height: 500px !important; 
+  max-height: 500px !important; 
+  overflow: hidden !important; 
+}
+.about-equal { 
+  width: 100% !important; 
+  max-width: 1200px !important; 
+  margin: 0 auto !important; 
+  height: 500px !important; 
+  min-height: 500px !important; 
+  max-height: 500px !important; 
+  overflow: hidden !important; 
+}
+/* Lock all About components to never change size */
+.about-photo-wrap { 
+  width: 100% !important; 
+  height: 500px !important; 
+  min-height: 500px !important; 
+  max-height: 500px !important; 
+  flex: 0 0 auto !important; 
+}
+.about-photo { 
+  width: 100% !important; 
+  height: 500px !important; 
+  min-height: 500px !important; 
+  max-height: 500px !important; 
+  object-fit: cover !important; 
+  object-position: center 20% !important; 
+}
+.about-card { 
+  width: 100% !important; 
+  height: 500px !important; 
+  min-height: 500px !important; 
+  max-height: 500px !important; 
+  flex: 0 0 auto !important; 
+}
+.about-card-content { 
+  padding: 2rem 2.5rem 2.5rem 3rem !important; 
+  height: 100% !important; 
+  display: flex !important; 
+  flex-direction: column !important; 
+  overflow: hidden !important; 
+}
+.about-lead { 
+  font-size: 1.4rem !important; 
+  line-height: 1.3 !important; 
+  margin-bottom: 1rem !important; 
+  flex: 0 0 auto !important; 
+}
+.about-text { 
+  font-size: 1.1rem !important; 
+  line-height: 1.7 !important; 
+  margin: 0 0 1.5rem 0 !important; 
+  flex: 1 1 auto !important; 
+  overflow: hidden !important; 
+}
+.about-list-title { 
+  font-size: 1.15rem !important; 
+  margin-bottom: 0.75rem !important; 
+  flex: 0 0 auto !important; 
+}
+.about-list { 
+  list-style: disc !important; 
+  padding-left: 1.1rem !important; 
+  margin: 0.5rem 0 0 !important; 
+  flex: 0 0 auto !important; 
+}
+.about-list li { 
+  margin: 0.4rem 0 !important; 
+  font-size: 1.05rem !important; 
+  line-height: 1.3 !important; 
+  flex: 0 0 auto !important; 
+}
+.album-covers-grid { 
+  gap: 6px !important; 
+  margin-top: 1rem !important; 
+  flex: 0 0 auto !important; 
+}
+.album-card { 
+  width: 90px !important; 
+  height: 90px !important; 
+  min-width: 90px !important; 
+  max-width: 90px !important; 
+  min-height: 90px !important; 
+  max-height: 90px !important; 
+  aspect-ratio: unset !important; 
+  flex: 0 0 auto !important; 
+}
+
+/* Simple and effective About section size lock */
+#about.section-dark { 
+  padding: 4rem 0 !important; 
+  height: auto !important; 
+  min-height: auto !important; 
+  max-height: none !important; 
+  overflow: visible !important; 
+}
+.about-equal { 
+  height: auto !important; 
+  min-height: auto !important; 
+  max-height: none !important; 
+  overflow: visible !important; 
+}
+/* Lock photo and card to exact dimensions */
+.about-photo-wrap, .about-photo, .about-card { 
+  height: 400px !important; 
+  min-height: 400px !important; 
+  max-height: 400px !important; 
+  width: 100% !important; 
+}
+.about-photo { 
+  object-fit: cover !important; 
+  object-position: center 20% !important; 
+}
+/* Lock album covers to exact size */
+.album-card { 
+  width: 80px !important; 
+  height: 80px !important; 
+  min-width: 80px !important; 
+  max-width: 80px !important; 
+  min-height: 80px !important; 
+  max-height: 80px !important; 
+  flex-shrink: 0 !important; 
+  flex-grow: 0 !important; 
+}
+/* Prevent any responsive resizing */
+@media (max-width: 1400px), (max-width: 1200px), (max-width: 1024px), (max-width: 900px), (max-width: 768px), (max-width: 600px), (max-width: 575.98px), (max-width: 420px) {
+  .about-photo-wrap, .about-photo, .about-card { 
+    height: 400px !important; 
+    min-height: 400px !important; 
+    max-height: 400px !important; 
+  }
+  .album-card { 
+    width: 80px !important; 
+    height: 80px !important; 
+  }
+}
+
+/* Lock all text elements to never resize */
+.about-lead { 
+  font-size: 1.25rem !important; 
+  line-height: 1.3 !important; 
+  margin-bottom: 0.5rem !important; 
+  font-weight: 600 !important; 
+}
+.about-text { 
+  font-size: 1rem !important; 
+  line-height: 1.7 !important; 
+  margin: 0 0 1rem 0 !important; 
+  color: #3b3f45 !important; 
+}
+.about-list-title { 
+  font-size: 1.05rem !important; 
+  margin-bottom: 0.5rem !important; 
+  font-weight: 700 !important; 
+  color: #121519 !important; 
+}
+.about-list { 
+  list-style: disc !important; 
+  padding-left: 1.1rem !important; 
+  margin: 0.25rem 0 0 !important; 
+}
+.about-list li { 
+  margin: 0.25rem 0 !important; 
+  font-size: 0.97rem !important; 
+  line-height: 1.2 !important; 
+  color: #2e3945 !important; 
+}
+/* Override all responsive font rules */
+@media (max-width: 1400px), (max-width: 1200px), (max-width: 1024px), (max-width: 900px), (max-width: 768px), (max-width: 600px), (max-width: 575.98px), (max-width: 420px) {
+  .about-lead { font-size: 1.25rem !important; }
+  .about-text { font-size: 1rem !important; }
+  .about-list-title { font-size: 1.05rem !important; }
+  .about-list li { font-size: 0.97rem !important; }
+}
+
+/* Responsive text scaling for About section */
+.about-lead { 
+  font-size: clamp(1rem, 2.5vw, 1.25rem) !important; 
+  line-height: 1.3 !important; 
+  margin-bottom: 0.5rem !important; 
+}
+.about-text { 
+  font-size: clamp(0.85rem, 2vw, 1rem) !important; 
+  line-height: 1.7 !important; 
+  margin: 0 !important; 
+  flex: 1 1 auto !important; 
+}
+.about-list-title { 
+  font-size: clamp(0.9rem, 2.2vw, 1.05rem) !important; 
+  margin-bottom: 0.5rem !important; 
+}
+.about-list { 
+  list-style: disc !important; 
+  padding-left: 1.1rem !important; 
+  margin: 0.25rem 0 0 !important; 
+}
+.about-list li { 
+  margin: 0.25rem 0 !important; 
+  font-size: clamp(0.8rem, 2vw, 0.97rem) !important; 
+  line-height: 1.2 !important; 
+}
+
+/* Responsive album cover scaling - prevent text cutoff */
+.album-covers-grid { 
+  gap: clamp(3px, 0.8vw, 5px) !important; 
+  margin-top: 0.5rem !important; 
+  flex: 0 0 auto !important; 
+}
+.album-card { 
+  width: clamp(50px, 6vw, 75px) !important; 
+  height: clamp(50px, 6vw, 75px) !important; 
+  min-width: clamp(50px, 6vw, 75px) !important; 
+  max-width: clamp(50px, 6vw, 75px) !important; 
+  min-height: clamp(50px, 6vw, 75px) !important; 
+  max-height: clamp(50px, 6vw, 75px) !important; 
+  aspect-ratio: unset !important; 
+  flex: 0 0 auto !important; 
 }
