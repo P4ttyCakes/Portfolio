@@ -1526,3 +1526,31 @@
   aspect-ratio: unset !important; 
   flex: 0 0 auto !important; 
 }
+
+/* Make experience card text slightly smaller */
+.experience-title { 
+  font-size: 1.15rem !important; 
+  font-weight: 700 !important; 
+  margin-bottom: 0.25rem !important; 
+  margin-top: 0 !important; 
+}
+.experience-company { 
+  font-size: 1rem !important; 
+  font-weight: 600 !important; 
+  color: var(--accent-red) !important; 
+  margin-bottom: 0.25rem !important; 
+}
+.experience-date { 
+  font-size: 0.85rem !important; 
+  color: #666 !important; 
+  margin-bottom: 0.75rem !important; 
+}
+.experience-desc { 
+  font-size: 0.9rem !important; 
+  color: #444 !important; 
+  line-height: 1.4 !important; 
+}
+/* Adjust experience card padding to move content higher */
+.experience-runout .poker-card { 
+  padding: 2rem 1.5rem 1.5rem !important; 
+}
