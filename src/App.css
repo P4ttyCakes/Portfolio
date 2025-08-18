@@ -696,7 +696,7 @@
 
 /* Bigger title for expanded cards */
 .proj-card-expanded .projects-lite-title { font-size: 1.4rem; margin-bottom: 8px; }
-.projects-lite-title > span { display: block; white-space: normal; overflow: visible; }
+.projects-lite-title > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Slightly smaller titles on hand cards only */
 .proj-hand.fan .projects-lite-title { font-size: 1rem; }
 .projects-lite-blurb { opacity: .95; font-size: .85rem; line-height: 1.45; color: #2e3945; margin: 0; margin-left: 0; flex: 1; hyphens: auto; overflow-wrap: anywhere; max-width: 100%; }
@@ -843,7 +843,8 @@
 .album-card {
   position: relative;
   width: 100px;
-  height: 100px;
+  height: auto;
+  aspect-ratio: 1 / 1;
   transform-style: preserve-3d;
   transition: transform 0.3s ease;
   background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
@@ -898,10 +899,11 @@
 
 .album-cover-center {
   position: absolute;
-  inset: 20px 10px;
+  inset: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
+  aspect-ratio: 1 / 1;
 }
 
 .album-cover-image {
@@ -1130,4 +1132,168 @@
   .experience-title { font-size: 1.1rem; }
   .experience-company { font-size: 1rem; }
   .experience-desc { font-size: 0.9rem; }
+}
+
+/* Project card aspect ratio and text clamp overrides */
+/* Lock 2:3 aspect ratio and remove fixed heights across breakpoints */
+.proj-card { aspect-ratio: 2 / 3; height: auto; }
+.proj-card-long { height: auto; }
+@media (max-width: 1200px) { .proj-card { height: auto; } }
+@media (max-width: 1024px) { .proj-card { height: auto; } }
+@media (max-width: 900px)  { .proj-card { height: auto; } }
+@media (max-width: 768px)  { .proj-card { height: auto; } }
+
+/* Title clamps */
+/* Hand cards: strict single-line clamp */
+.projects-lite-title > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Expanded card: allow up to 2 lines, clamped */
+.proj-card-expanded .projects-lite-title > span {
+	white-space: normal;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Blurb clamps */
+/* Hand cards: clamp to 3 lines */
+.projects-lite-blurb {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+}
+/* Expanded card: clamp to 7 lines */
+.proj-card-expanded .projects-lite-blurb {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 7;
+	overflow: hidden;
+	max-height: none;
+}
+
+/* Revert expanded card behavior and restrict aspect-ratio/clamps to hand cards only */
+/* Hand cards only: enforce 2:3 ratio */
+.proj-card:not(.proj-card-expanded) { aspect-ratio: 2 / 3; height: auto; }
+@media (max-width: 1024px) { .proj-card:not(.proj-card-expanded) { height: auto; } }
+@media (max-width: 900px)  { .proj-card:not(.proj-card-expanded) { height: auto; } }
+@media (max-width: 768px)  { .proj-card:not(.proj-card-expanded) { height: auto; } }
+
+/* Revert expanded title to original single-line ellipsis */
+.proj-card-expanded .projects-lite-title > span {
+	white-space: nowrap;
+	display: block;
+	-webkit-line-clamp: initial;
+	-webkit-box-orient: initial;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Revert expanded blurb to scrollable block (no clamp) */
+.proj-card-expanded .projects-lite-blurb {
+	display: block;
+	overflow: auto;
+	max-height: 100%;
+	-webkit-line-clamp: initial;
+}
+
+/* Restore expanded card aspect ratio to original, unaffected by hand card rules */
+.proj-card.proj-card-expanded { aspect-ratio: 940 / 340 !important; height: auto; }
+
+/* Consistent hand card size across all breakpoints */
+.proj-hand.fan .proj-card { width: 180px; height: auto; aspect-ratio: 2 / 3; }
+.proj-hand.fan .proj-card.proj-card-long { height: auto; }
+@media (max-width: 1200px) { .proj-hand.fan .proj-card { width: 180px; } }
+@media (max-width: 1024px) { .proj-hand.fan .proj-card { width: 180px; } }
+@media (max-width: 900px)  { .proj-hand.fan .proj-card { width: 180px; } }
+@media (max-width: 768px)  { .proj-hand.fan .proj-card { width: 180px; } }
+
+/* Expanded card: title higher, no internal scroll, auto height */
+.proj-card.proj-card-expanded { aspect-ratio: auto !important; }
+.proj-card-expanded .proj-card-body { padding-top: 24px; overflow: visible; }
+.proj-card-expanded .projects-lite-blurb { overflow: visible; max-height: none; }
+
+/* Enforce 2:3 aspect ratio for hand cards after expanded card replacement */
+.proj-hand.fan .proj-card { aspect-ratio: 2 / 3 !important; height: auto !important; }
+.proj-hand.fan .proj-card.proj-card-long { aspect-ratio: 2 / 3 !important; height: auto !important; }
+
+/* Force all hand cards to maintain identical size regardless of screen resizing */
+.proj-hand.fan .proj-card { 
+  width: 220px !important; 
+  height: 330px !important; 
+  aspect-ratio: unset !important; 
+  min-width: 220px !important; 
+  max-width: 220px !important; 
+  min-height: 330px !important; 
+  max-height: 330px !important; 
+}
+.proj-hand.fan .proj-card.proj-card-long { 
+  width: 220px !important; 
+  height: 330px !important; 
+  aspect-ratio: unset !important; 
+}
+
+/* Force consistent sizing for About section components regardless of screen resizing */
+.about-photo-wrap { 
+  width: 100% !important; 
+  height: 380px !important; 
+  min-height: 380px !important; 
+  max-height: 380px !important; 
+}
+.about-photo { 
+  width: 100% !important; 
+  height: 380px !important; 
+  min-height: 380px !important; 
+  max-height: 380px !important; 
+  object-fit: cover !important; 
+}
+.about-card { 
+  width: 100% !important; 
+  height: 380px !important; 
+  min-height: 380px !important; 
+  max-height: 380px !important; 
+}
+.about-card-content { 
+  padding: 1rem 1.25rem 1.25rem 2.2rem !important; 
+  height: 100% !important; 
+  display: flex !important; 
+  flex-direction: column !important; 
+}
+.about-lead { 
+  font-size: 1.25rem !important; 
+  line-height: 1.3 !important; 
+  margin-bottom: 0.5rem !important; 
+}
+.about-text { 
+  font-size: 1rem !important; 
+  line-height: 1.7 !important; 
+  margin: 0 !important; 
+  flex: 1 1 auto !important; 
+}
+.about-list-title { 
+  font-size: 1.05rem !important; 
+  margin-bottom: 0.5rem !important; 
+}
+.about-list { 
+  list-style: disc !important; 
+  padding-left: 1.1rem !important; 
+  margin: 0.25rem 0 0 !important; 
+}
+.about-list li { 
+  margin: 0.25rem 0 !important; 
+  font-size: 0.97rem !important; 
+  line-height: 1.2 !important; 
+}
+.album-covers-grid { 
+  gap: 4px !important; 
+}
+.album-card { 
+  width: 70px !important; 
+  height: 70px !important; 
+  min-width: 70px !important; 
+  max-width: 70px !important; 
+  min-height: 70px !important; 
+  max-height: 70px !important; 
+  aspect-ratio: unset !important; 
 }

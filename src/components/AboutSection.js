@@ -11,11 +11,6 @@ const cardGameItems = [
 
 const albumCovers = [
   {
-    artist: 'Laufey',
-    album: 'Bewitched',
-    image: 'https://media.pitchfork.com/photos/64f8df7de084cd03f129227d/master/pass/Laufey-Bewitched.jpg'
-  },
-  {
     artist: 'ODESZA',
     album: 'The Last Goodbye',
     image: 'https://i.discogs.com/EhNmMOq5n15WexB3uA-AzfX7D-F6btbsSne5dkcQPKg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTg0/NTg1LTE3MTU4ODQ5/ODUtMzYxNi5qcGVn.jpeg'
