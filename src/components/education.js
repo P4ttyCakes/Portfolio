@@ -14,7 +14,6 @@ const EDUCATION = [
       'EECS 370: Computer Organization',
       'EECS 280: Programming and Algorithms',
       'EECS 203: Discrete Mathematics',
-      'EECS 370: Computer Organization',
     ],
   },
   {
