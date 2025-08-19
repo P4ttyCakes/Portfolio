@@ -15,7 +15,7 @@
 .hero-section {
   background: #1c2a2f; /* slightly brighter blue-green felt */
   color: var(--offwhite);
-  height: calc(104dvh - var(--nav-height, 56px));
+  height: calc(110dvh - var(--nav-height, 56px));
   display: flex;
   align-items: center;
   padding: 0;
@@ -23,7 +23,7 @@
   overflow: hidden;
 }
 
-.hero-centered { height: calc(104dvh - var(--nav-height, 56px)); }
+.hero-centered { height: calc(110dvh - var(--nav-height, 56px)); }
 
 .playing-card-title {
   letter-spacing: 1px;
