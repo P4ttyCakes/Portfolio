@@ -37,9 +37,9 @@ const EXPERIENCES = [
     suit: "♦",
     rank: "3",
     bullets: [
-      "Enabled non-technical staff to independently create Ann Arbor Geoguessr games by building an authenticated backend constructor, cutting developer involvement per game by 50% and enabling faster content production at scale.",
-      "Accelerated end-to-end game publishing by 35% by engineering a REST API with SvelteKit and TypeScript, delivering authenticated CRUD endpoints and scheduled publishing to support rapid iteration and reliable releases.",
-      "Implemented database architecture using SQLite/Cloudflare D1 with JSON serialization, migrations, triggers, and referential integrity, ensuring reliable game data persistence and long-term maintainability.",
+      "Enabled non-technical staff to independently create Ann Arbor Geoguessr games by building an authenticated backend constructor, cutting developer involvement and enabling faster content production at scale.",
+      "Accelerated end-to-end game publishing by engineering a REST API with SvelteKit and TypeScript, delivering authenticated CRUD endpoints and scheduled publishing to support rapid iteration and reliable releases.",
+      "Implemented database architecture using SQLite/Cloudflare D1 with JSON serialization, migrations, triggers, and referential integrity, ensuring reliable game data persistence and long-term maintainability for the web developer.",
     ],
   },
   {
