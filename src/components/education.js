@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { FiAward, FiBook } from 'react-icons/fi';
+import Section from './Section';
 
 const EDUCATION = [
   {
@@ -8,29 +9,31 @@ const EDUCATION = [
     location: 'Ann Arbor, MI',
     degree: 'B.S. in Computer Science',
     minor: 'Minor in Mathematics',
-    dates: '2025 – 2028',
+    dates: '',
     coursework: [
       'EECS 281: Data Structures and Algorithms',
       'EECS 370: Computer Organization',
       'EECS 280: Programming and Algorithms',
       'EECS 203: Discrete Mathematics',
+      'EECS 485: Web Systems',
+      'EECS 484: Database Management Systems',
     ],
   },
   {
     school: 'Northville High School',
     location: 'Northville, MI',
     degree: 'High School Diploma',
-    dates: '2021 – 2025',
+    dates: '',
     awards: ['National Merit Nvidia Scholar', 'Northville Robotics World Qualifier '],
     coursework: ['AP CS A', 'AP Calculus BC', 'AP Physics C'],
   },
 
-  
+
 ];
 
 const Education = () => {
   return (
-    <section id="education" className="section-dark">
+    <Section id="education" className="section-dark">
       <Container>
         <h2 className="section-title text-center">Education</h2>
 
@@ -96,7 +99,7 @@ const Education = () => {
         ))}
         </div>
       </Container>
-    </section>
+    </Section>
   );
 };
 

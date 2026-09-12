@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { FiBookOpen, FiHeadphones } from 'react-icons/fi';
+import Section from './Section';
 
 const cardGameItems = [
   'Egyptian Raskers',
@@ -29,7 +30,7 @@ const albumCovers = [
 
 const AboutSection = () => {
   return (
-    <section id="about" className="section-dark Non-Hero">
+    <Section id="about" className="section-dark Non-Hero">
       <Container style={{ position: 'relative', zIndex: 1 }}>
         <h2 className="section-title text-center">About Me</h2>
         <Row className="align-items-stretch justify-content-center g-5 about-equal">
@@ -96,7 +97,7 @@ const AboutSection = () => {
           </Col>
         </Row>
       </Container>
-    </section>
+    </Section>
   );
 };
 

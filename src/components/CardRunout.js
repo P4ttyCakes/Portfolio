@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaChevronDown, FaChevronUp, FaChevronLeft, FaChevronRight, FaArrowRight } from 'react-icons/fa6';
+import { FaGithub, FaLinkedin, FaEnvelope, FaChevronDown, FaArrowRight } from 'react-icons/fa6';
 import Typewriter from './Typewriter';
 import RunoutCard from './RunoutCard';
 

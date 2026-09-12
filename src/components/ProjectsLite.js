@@ -4,24 +4,22 @@ import { FaGithub } from 'react-icons/fa6';
 const ITEMS = [
 
   {
+    title: 'RentAI',
+    blurb: 'Developed RentAI, an agentic rental assistant built with React/Next.js and FastAPI to streamline housing search, tracking, and automated landlord communication; earned MHacks Fetch.AI Honorable Mention (4th). Built a Pandas ETL pipeline to preprocess 1,000+ listings for fast semantic search, and implemented Google Gemini–based NLP for intent parsing and recommendations. Designed MCP-style tool-calling workflows integrating Fetch.ai agents, AgentMail APIs, and webhooks to automate and manage landlord email conversations.',
+    link: 'https://github.com/AhaanSh/RentAI',
+    tech: ['React', 'Next.js', 'FastAPI', 'Gemini', 'Fetch.ai'],
+    details: 'Developed RentAI, an agentic rental assistant built with React/Next.js and FastAPI to help users find housing and sign leases through streamlined search, tracking, and automated landlord communication; earned MHacks Fetch.AI Honorable Mention (4th). Built an ETL pipeline using Pandas to ingest and preprocess 1,000+ rental listings from the RentCast API by flattening nested JSON and standardizing fields for fast semantic search and filtering. Implemented Google Gemini–powered NLP for intent parsing and context-aware recommendations with real-time filtering and ranking. Designed autonomous tool-calling MCP workflows integrating Fetch.AI agents, AgentMail APIs, and webhook handlers to manage state, parse requests, and automate landlord email chains with synchronized chat and email interactions.',
+    suit: '♥',
+    rank: 'A',
+  },
+
+  {
     title: 'ALF',
     blurb: 'OCaml interpreter for a Simply Typed Lambda Calculus with integers, booleans, let-bindings, and functions. Built with Menhir and OCamllex in a modular architecture for maintainability and extension.',
     link: 'https://github.com/P4ttyCakes/Alf',
     tech: ['OCaml', 'Menhir', 'OCamllex'],
     details: 'Built an AST and recursive evaluator to type-check and execute programs. Implemented a Menhir parser and OCamllex lexer for efficient syntax analysis. Developed a modular pipeline for lexing, parsing, type checking and execution with clear error messages. Packaged with Dune for reproducible builds and fast CLI execution (e.g., echo "let x = 10 in (fun y -> y * 2) (x + 5)" | dune exec ./main.exe → 30).',
     suit: '♠',
-    rank: 'A',
-  },
-  
-  
-  {
-    title: 'SegmentAl',
-    blurb: 'Semantic image segmentation tool using DeepLabV3 with a ResNet-50 backbone in PyTorch. Processes and classifies images at the pixel level with a streamlined preprocessing and visualization pipeline.',
-    link: 'https://github.com/P4ttyCakes/SegmentAl',
-    tech: ['PyTorch', 'MatplotLib', 'PIL'],
-    details:
-      'Developed a semantic segmentation pipeline using DeepLabV3 with a ResNet-50 backbone in PyTorch for pixel-level image classification. Implemented preprocessing with PIL and Torchvision, including padding, resizing, and normalization, then benchmarked on 50+ COCO images, achieving a mean IoU of 0.73. Built a post-processing pipeline with Matplotlib to overlay segmentation masks on original images, and designed the workflow to be modular and extensible for testing alternative models and preprocessing techniques.',
-    suit: '♥',
     rank: 'K',
   },
   
@@ -33,20 +31,20 @@ const ITEMS = [
     details:
       'Developed a fully automated poker bot that interfaces with PokerNow via Selenium WebDriver, using custom CSS selectors to read table state and execute calls, raises, and folds. Integrated DeepSeek-Chat through the OpenAI API to dynamically generate strategic decisions based on hand history, board texture, and betting patterns. Designed for adaptive play, enabling rapid iteration on strategy and move selection in live games.',
     suit: '♦',
-    rank: 'Q',
-  },
-  
-  {
-    title: 'Black-Scholes Simulator',
-    blurb: 'Streamlit app for option pricing and stock simulation using the Black-Scholes model and Geometric Brownian Motion. Built in Python with interactive charts for PnL visualization.',
-    link: 'https://blackscholessim.streamlit.app/',
-    tech: ['Python', 'Streamlit', 'NumPy'],
-    details:
-      'Built and deployed a Streamlit app to simulate Black-Scholes option pricing and Geometric Brownian Motion. Implemented pricing and simulation logic with NumPy, SciPy, and QFin, and created interactive charts for PnL visualization. Designed the interface for ease of use, enabling real-time parameter adjustments and immediate visual feedback on pricing and simulation results.',
-    suit: '♣',
     rank: 'J',
   },
   
+  {
+    title: 'C++ Text Classifier',
+    blurb: 'High-performance C++17 forum post classification engine using Naive Bayes. Scaled to 2,552 posts and a 6,267-token vocabulary with 95.5% accuracy over 3,300+ tests.',
+    link: 'https://github.com/P4ttyCakes/High-Performance-C-Text-Classification-Engine-',
+    tech: ['C++', 'CLI', 'CSV Parsing'],
+    details:
+      'Engineered a high-performance C++17 forum post classification system that trains on labeled CSV data and predicts tags for unseen posts using a Naive Bayes probabilistic model; scaled to 2,552 posts and a 6,267-token vocabulary. Increased accuracy from 85.7% to 95.5% over 3,300+ tests by optimizing Multinomial Naive Bayes with Laplace smoothing and token normalization; preserved deterministic outputs and passed full regression tests.',
+    suit: '♦',
+    rank: '9',
+  },
+
   {
     title: 'Portfolio Website',
     blurb: 'React portfolio with functional components, custom hooks, and CSS animations. Features interactive poker card UI and responsive design.',
@@ -55,7 +53,7 @@ const ITEMS = [
     details:
       'Built React portfolio using functional components with useState, useCallback, and useMemo hooks. Implemented custom useIntersectionObserver hook for scroll animations and CSS keyframe animations for card runouts. Created reusable component architecture with proper event handling and responsive layouts using CSS Grid/Flexbox.',
     suit: '♠',
-    rank: '10',
+    rank: '8',
   }
 
   

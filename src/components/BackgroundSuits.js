@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const SUITS = [
-  { char: '♠', color: 'rgba(255,255,255,0.25)' },
-  { char: '♥', color: 'rgba(255,64,64,0.25)' },
-  { char: '♦', color: 'rgba(255,64,64,0.25)' },
-  { char: '♣', color: 'rgba(255,255,255,0.25)' },
+  { char: '♠', color: 'rgba(255,255,255,0.52)' },
+  { char: '♥', color: 'rgba(230,100,100,0.55)' },
+  { char: '♦', color: 'rgba(230,100,100,0.55)' },
+  { char: '♣', color: 'rgba(255,255,255,0.52)' },
 ];
 
 // Fixed placements (restored)
