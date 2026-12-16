@@ -4,12 +4,23 @@ import Section from './Section';
 
 const EXPERIENCES = [
   {
+    role: "Incoming Software Engineer Intern",
+    company: "Capital One - Credit Card Issuing",
+    location: "Richmond, VA",
+    date: "",
+    suit: "♠",
+    rank: "1",
+    bullets: [
+      "Automatic agentic credit card issuing.",
+    ],
+  },
+  {
     role: "Software Engineer Intern",
     company: "Rocket Mortgage - Payments & Digital Transactions",
     location: "Detroit, MI",
     date: "May 2026 – Aug 2026",
     suit: "♥",
-    rank: "1",
+    rank: "2",
     bullets: [
       "Spearheaded an agentic end-to-end testing pipeline for frontend features serving 10M+ users, developing a mock backend framework bridging the TypeScript frontend and GraphQL microservices across 50+ payment services.",
       "Refactored and extended GraphQL payment fields across 20+ backend services and redesigned React/TypeScript frontend payment pages, shipping production functionality impacting 10M+ users.",
@@ -21,8 +32,8 @@ const EXPERIENCES = [
     company: "University of Michigan - Housing Information Services",
     location: "Ann Arbor, MI",
     date: "Sept 2025 – Present",
-    suit: "♠",
-    rank: "2",
+    suit: "♣",
+    rank: "3",
     bullets: [
       "Spearheaded development of agentic email workflow platform handling 1,000+ student emails, reducing responses from 5 steps to 2, cutting turnaround time by 30%, and standardizing replies for 80% of common inquiry types.",
       "Achieved 96% housing policy response accuracy by building a LangChain RAG pipeline with FAISS vector indexing and HuggingFace embeddings over official policy documents, enabling context-aware semantic retrieval.",
@@ -35,7 +46,7 @@ const EXPERIENCES = [
     location: "Ann Arbor, MI",
     date: "Aug 2025 – Present",
     suit: "♦",
-    rank: "3",
+    rank: "4",
     bullets: [
       "Enabled non-technical staff to independently create Ann Arbor Geoguessr games by building an authenticated backend constructor, cutting developer involvement and enabling faster content production at scale.",
       "Accelerated end-to-end game publishing by engineering a REST API with SvelteKit and TypeScript, delivering authenticated CRUD endpoints and scheduled publishing to support rapid iteration and reliable releases.",
@@ -47,24 +58,12 @@ const EXPERIENCES = [
     company: "ShipDB",
     location: "Ann Arbor, MI",
     date: "Aug 2025 – Present",
-    suit: "♣",
-    rank: "4",
+    suit: "♠",
+    rank: "5",
     bullets: [
       "Developed an agentic AI platform using Python, FastAPI, Claude, and React/TypeScript that converts natural-language product descriptions into production-ready cloud databases, reducing setup time to under 5 minutes.",
       "Built an end-to-end AWS-integrated database deployment pipeline supporting DynamoDB and PostgreSQL (RDS), automating schema creation, provisioning, and credential validation via boto3 and Supabase APIs.",
       "Generated 30+ schemas with 85% first-pass deployment success using a TypeScript + React chat interface and FastAPI backend, reducing schema iteration cycles to under 2 revisions per project for one-click deployment.",
-    ],
-  },
-  {
-    role: "Programming Language Researcher",
-    company: "University of Michigan - Future of Programming Lab (F.O.P)",
-    location: "Ann Arbor, MI",
-    date: "May 2025 – Sept 2025",
-    suit: "♦",
-    rank: "5",
-    bullets: [
-      "Conducting research on the Hazel Structure Editor under Dr. Cyrus Omar, utilizing OCaml to design interactive programming environments focused on live feedback and semantic analysis.",
-      "Completed onboarding by studying EECS 490 lectures and assignments on functional programming, covering closures, environments, and evaluation in OCaml—later applied in building the ALF interpreter.",
     ],
   },
 ];
