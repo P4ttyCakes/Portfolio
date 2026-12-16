@@ -36,11 +36,14 @@ const AboutSection = () => {
         <Row className="align-items-stretch justify-content-center g-5 about-equal">
           <Col xs={12} md={5} className="d-flex">
             <div className="about-photo-wrap flex-fill">
-              {/* Replace src with your own headshot in /public, e.g. /me.jpg */}
               <img
-                src="/Headshot.PNG"
+                src="/headshot.webp"
                 alt="Portrait"
                 className="about-photo img-fluid"
+                width="732"
+                height="1100"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </Col>
@@ -85,6 +88,8 @@ const AboutSection = () => {
                             src={album.image} 
                             alt={`${album.artist} - ${album.album}`}
                             className="album-cover-image"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </div>
                       </div>

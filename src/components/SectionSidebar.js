@@ -5,26 +5,19 @@ const SectionSidebar = () => {
   const [activeId, setActiveId] = useState('home');
 
   useEffect(() => {
-    const triggerOffset = 0.35; // active when section top is in upper 35% of viewport
-
-    const updateActive = () => {
-      const viewportHeight = window.innerHeight;
-      const trigger = viewportHeight * triggerOffset;
-
-      let current = 'home';
-      for (const { id } of SECTIONS) {
-        const el = document.getElementById(id);
-        if (el) {
-          const { top } = el.getBoundingClientRect();
-          if (top <= trigger) current = id;
-        }
-      }
-      setActiveId(current);
-    };
-
-    updateActive();
-    window.addEventListener('scroll', updateActive, { passive: true });
-    return () => window.removeEventListener('scroll', updateActive);
+    // A section is active while it crosses a line 35% down the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((entry) => entry.isIntersecting);
+        if (hit) setActiveId(hit.target.id);
+      },
+      { rootMargin: '-35% 0px -65% 0px', threshold: 0 }
+    );
+    SECTIONS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   const handleClick = (id) => {

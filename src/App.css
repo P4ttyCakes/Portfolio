@@ -24,6 +24,10 @@
   animation: global-suit-float var(--duration, 16s) var(--delay, 0s) ease-in-out infinite alternate;
 }
 
+.global-suit.suit-offscreen {
+  animation-play-state: paused;
+}
+
 .global-suit.red {
   color: rgba(230, 100, 100, 0.9);
 }
@@ -267,16 +271,13 @@
   0% { 
     opacity: 0; 
     transform: translate(var(--start-x), var(--start-y)) scale(0.95);
-    filter: blur(2px);
   }
   50% {
     opacity: 1;
-    filter: blur(0);
   }
   100% { 
     opacity: 1; 
     transform: translate(0,0) scale(1);
-    filter: blur(0);
   }
 }
 
@@ -627,8 +628,8 @@
 }
 
 @keyframes show-name {
-  0% { opacity: 0; filter: blur(4px); }
-  100% { opacity: 1; filter: blur(0); }
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 /* Background chips */
@@ -1384,16 +1385,13 @@
   0% {
     opacity: 0;
     transform: translateX(var(--start-x)) scale(0.95);
-    filter: blur(2px);
   }
   50% {
     opacity: 1;
-    filter: blur(0);
   }
   100% {
     opacity: 1;
     transform: translateX(0) scale(1);
-    filter: blur(0);
   }
 }
 
@@ -1936,4 +1934,16 @@
 /* Adjust experience card padding to move content higher */
 .experience-runout .poker-card {
   padding: 2rem 1.25rem 1.25rem !important;
+}
+
+/* Respect users who ask for less motion: stop the endless floating loops. */
+@media (prefers-reduced-motion: reduce) {
+  .global-suit,
+  .suit-wrap,
+  .chip-field .chip-wrap {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
 }

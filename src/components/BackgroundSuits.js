@@ -87,22 +87,29 @@ const BackgroundSuits = () => {
   }, []);
 
   useEffect(() => {
+    if (draggingIndex === null) return;
+    // Move the dragged suit directly; commit to state once on release.
     const handleMove = (e) => {
-      if (draggingIndex === null) return;
       e.preventDefault();
-      setPositions((prev) => {
-        if (!prev) return prev;
-        const next = [...prev];
-        const dx = e.clientX - dragStartRef.current.x;
-        const dy = e.clientY - dragStartRef.current.y;
-        next[draggingIndex] = {
-          top: dragStartRef.current.top + dy,
-          left: dragStartRef.current.left + dx,
-        };
-        return next;
-      });
+      const start = dragStartRef.current;
+      start.lastTop = start.top + (e.clientY - start.y);
+      start.lastLeft = start.left + (e.clientX - start.x);
+      if (start.el) {
+        start.el.style.top = `${start.lastTop}px`;
+        start.el.style.left = `${start.lastLeft}px`;
+      }
     };
     const handleUp = () => {
+      const { lastTop, lastLeft } = dragStartRef.current;
+      const idx = draggingIndex;
+      if (lastTop !== undefined) {
+        setPositions((prev) => {
+          if (!prev) return prev;
+          const next = [...prev];
+          next[idx] = { ...prev[idx], top: lastTop, left: lastLeft };
+          return next;
+        });
+      }
       setDraggingIndex(null);
       document.body.classList.remove('suits-dragging');
     };
@@ -120,12 +127,12 @@ const BackgroundSuits = () => {
     e.stopPropagation();
     setDraggingIndex(idx);
     const el = e.currentTarget;
-    const rect = el.getBoundingClientRect();
     dragStartRef.current = {
+      el,
       x: e.clientX,
       y: e.clientY,
-      top: rect.top - (containerRef.current?.getBoundingClientRect().top || 0),
-      left: rect.left - (containerRef.current?.getBoundingClientRect().left || 0),
+      top: positions[idx].top,
+      left: positions[idx].left,
     };
     document.body.classList.add('suits-dragging');
   };

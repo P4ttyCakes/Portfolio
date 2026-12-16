@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 
@@ -23,27 +23,47 @@ const placements = [
   { top: '97%', left: '50%',  size: 34, rot: 12,  delay: '0s',  duration: '17s', driftX: '-12px', floatY: '18px' },
 ];
 
-const GlobalSuits = () => (
-  <div className="global-suits" aria-hidden="true">
-    {placements.map((p, i) => (
-      <span
-        key={i}
-        className={`global-suit ${SUITS[i % 4] === '♥' || SUITS[i % 4] === '♦' ? 'red' : ''}`}
-        style={{
-          top: p.top,
-          left: p.left,
-          fontSize: `${p.size}px`,
-          '--rot': `${p.rot}deg`,
-          '--delay': p.delay,
-          '--duration': p.duration,
-          '--driftX': p.driftX,
-          '--floatY': p.floatY,
-        }}
-      >
-        {SUITS[i % 4]}
-      </span>
-    ))}
-  </div>
-);
+const GlobalSuits = () => {
+  const containerRef = useRef(null);
+
+  // Only animate the suits that are near the viewport.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('suit-offscreen', !entry.isIntersecting);
+        });
+      },
+      { rootMargin: '100px 0px' }
+    );
+    el.querySelectorAll('.global-suit').forEach((suit) => observer.observe(suit));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="global-suits" aria-hidden="true" ref={containerRef}>
+      {placements.map((p, i) => (
+        <span
+          key={i}
+          className={`global-suit ${SUITS[i % 4] === '♥' || SUITS[i % 4] === '♦' ? 'red' : ''}`}
+          style={{
+            top: p.top,
+            left: p.left,
+            fontSize: `${p.size}px`,
+            '--rot': `${p.rot}deg`,
+            '--delay': p.delay,
+            '--duration': p.duration,
+            '--driftX': p.driftX,
+            '--floatY': p.floatY,
+          }}
+        >
+          {SUITS[i % 4]}
+        </span>
+      ))}
+    </div>
+  );
+};
 
 export default GlobalSuits;
